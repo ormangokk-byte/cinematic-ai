@@ -1,0 +1,11 @@
+services:
+  cinematic-ai:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      # Set this to a model server reachable from this container.
+      # For a model server running on your host, use host.docker.internal where supported.
+      GENERATION_API_URL: ${GENERATION_API_URL:-}
+      GENERATION_API_KEY: ${GENERATION_API_KEY:-}
+    restart: unless-stopped
